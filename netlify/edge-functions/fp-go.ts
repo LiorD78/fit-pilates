@@ -2,6 +2,8 @@
  * Přidáno: 11.10.2026
  *   /go/rezervace → https://fitpilates.isportsystem.cz/   (událost „booking“)
  *   /go/whatsapp  → https://wa.me/420604925249?text=…      (událost „whatsapp“)
+ *   /recenze      → formulář recenze na Googlu             (událost „recenze“, přidáno 7.12.2026)
+ *                   krátký odkaz pro Štefanovy zprávy klientům a QR kód na baru
  * Zdroj kliku se určí z adresy stránky, ze které návštěvník přišel
  * (hlavička Referer; web posílá v rámci vlastní domény celou URL).
  */
@@ -10,6 +12,7 @@ import { classify, inBackground, isNoise, pageSlug, record, SITE_HOST } from "..
 
 const BOOKING_ORIGIN = "https://fitpilates.isportsystem.cz";
 const WHATSAPP_NUMBER = "420604925249";
+const REVIEW_URL = "https://g.page/r/CUc0ow5d23H1EBM/review";
 const WHATSAPP_DEFAULT_TEXT = "Dobrý den, mám zájem o vstupní lekci za 590 Kč ve Fit Pilates. Můžeme domluvit termín?";
 
 /* Rezervace: volitelná cílová cesta v rámci iSportu (?p=/neco); cokoli jiného → úvodní stránka */
@@ -27,9 +30,11 @@ function whatsappTarget(url: URL): string {
 
 export default async (req: Request, context: Context) => {
   const url = new URL(req.url);
-  const isWhatsapp = url.pathname.replace(/\/+$/, "") === "/go/whatsapp";
-  const location = isWhatsapp ? whatsappTarget(url) : bookingTarget(url);
-  const event = isWhatsapp ? "whatsapp" : "booking";
+  const path = url.pathname.replace(/\/+$/, "");
+  const isWhatsapp = path === "/go/whatsapp";
+  const isReview = path === "/recenze";
+  const location = isReview ? REVIEW_URL : isWhatsapp ? whatsappTarget(url) : bookingTarget(url);
+  const event = isReview ? "recenze" : isWhatsapp ? "whatsapp" : "booking";
 
   if (req.method === "GET" && !isNoise(req)) {
     let src = { src: "web", camp: "-" };
@@ -62,6 +67,6 @@ export default async (req: Request, context: Context) => {
 };
 
 export const config: Config = {
-  path: ["/go/rezervace", "/go/whatsapp"],
+  path: ["/go/rezervace", "/go/whatsapp", "/recenze", "/recenze/"],
   onError: "bypass",
 };
