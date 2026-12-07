@@ -1,5 +1,7 @@
 # robots.txt for fitpilates.cz
-# Last updated: 2026-11-05
+# Last updated: 2026-12-07
+# /go/ záměrně NENÍ blokované: přesměrování vrací X-Robots-Tag: noindex,
+# a Google ho musí načíst, aby /go/ adresy vyřadil z indexu.
 
 # ─── DEFAULT POLICY ───
 User-agent: *
@@ -8,13 +10,11 @@ Allow: /api/fp-stats
 Disallow: /*.md$
 Disallow: /admin/
 Disallow: /api/
-Disallow: /go/
 Disallow: /tmp/
 
 # ─── SEARCH ENGINES (explicit allow) ───
 User-agent: Googlebot
 Allow: /
-Disallow: /go/
 Disallow: /api/
 
 User-agent: Googlebot-Image
