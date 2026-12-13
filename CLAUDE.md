@@ -43,6 +43,7 @@
   (od 7. 12. 2026; nahradila skupinu max. 3 osoby za 790 Kč a skupinový trénink bez strojů max. 6 osob za 590 Kč; podmínka MultiSportu = 4 místa na strojích; čtvrté místo je Cadillac s reformerovým mechanismem – na webu nerozepisovat)
 - Individuální lekce: 1 290 Kč
 - Balíček 10 lekcí skupinový (reformer): 5 990 Kč
+- MultiSport (od 14. 12. 2026): jen skupinová lekce na reformeru, doplatek 500 Kč hotově na místě; čtečka + přímé propojení s iSportem
 - Balíček 10 lekcí individuální: 11 490 Kč
 
 ## Equipment (vše Balanced Body)
