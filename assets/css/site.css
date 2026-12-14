@@ -795,3 +795,9 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
 .f-partner{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none}
 .f-partner img{height:14px;width:auto;display:block;opacity:.8}
 .f-partner:hover{color:rgba(255,255,255,.8)}
+.p-more{display:block;text-align:center;margin:-16px 0 16px;font-size:12px;font-weight:500;color:var(--gold-ink);text-decoration:none}
+.p-more:hover{text-decoration:underline}
+/* Mobilní menu: 6 položek se musí vejít i na nižší displeje */
+.site-nav__overlay{justify-content:safe center;overflow-y:auto}
+.site-nav__overlay ul li{margin:8px 0;line-height:1.35}
+.site-nav__overlay ul li a{font-size:30px}
