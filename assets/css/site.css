@@ -821,3 +821,6 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
 .msp-badge:hover{background:rgba(20,21,24,.5)}
 /* Hero s fotkou Štefana na reformeru: nadpis nahoru, aby nešel přes hlavu */
 @media (min-width:901px){.page-hero.hero-top{align-items:flex-start;padding-top:120px}.page-hero.hero-top .page-hero-inner{padding-bottom:56px}}
+.msp-badge__txt{line-height:1.45}
+.msp-badge__txt strong{font-weight:600;color:#fff}
+@media (max-width:640px){.msp-badge--home{gap:10px;padding:10px 12px}.msp-badge--home img{height:15px}.msp-badge--home .msp-badge__txt{font-size:12px}}
