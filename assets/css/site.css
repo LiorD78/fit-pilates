@@ -807,3 +807,12 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
 .page-hero .lph-bc a:hover{color:var(--gold)}
 .page-hero .meta-pill--link{border-color:var(--gold);color:var(--gold);background:rgba(196,154,60,.1);text-decoration:none}
 .page-hero .meta-pill--link:hover{background:rgba(196,154,60,.2)}
+/* MultiSport výrazněji (14. 12.) */
+.msp-badge{border-color:var(--gold);background:rgba(196,154,60,.16);padding:12px 20px;font-size:14px;gap:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.msp-badge img{height:24px}
+.msp-badge:hover{background:rgba(196,154,60,.26)}
+.msp-badge--home{display:flex;width:max-content;max-width:100%;margin-top:22px;animation-delay:1.15s}
+@media (max-width:640px){.msp-badge{padding:10px 14px;font-size:12.5px;gap:12px}.msp-badge img{height:19px}.msp-badge--home{width:auto}}
+.msp-badge--home{margin-top:18px}
+/* Hero nesmí podjet pod horní lištu: při nízkém okně se hero prodlouží místo ořezu shora */
+.hero,.page-hero{height:auto;min-height:max(640px,100vh);min-height:max(640px,100svh);padding-top:104px}
