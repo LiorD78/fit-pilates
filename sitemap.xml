@@ -119,6 +119,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://fitpilates.cz/reformer-pilates-multisport/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fitpilates.cz/images/gallery/gallery-04-reformers-full.jpg</image:loc>
+      <image:title>Reformer pilates s kartou MultiSport — Fit Pilates Praha 10</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://fitpilates.cz/reformer-pilates-praha-10/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
