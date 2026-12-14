@@ -819,3 +819,5 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
 /* MultiSport odznak: jen zlatý rámeček, bez zlatého pozadí */
 .msp-badge{background:rgba(20,21,24,.35);box-shadow:none}
 .msp-badge:hover{background:rgba(20,21,24,.5)}
+/* Hero s fotkou Štefana na reformeru: nadpis nahoru, aby nešel přes hlavu */
+@media (min-width:901px){.page-hero.hero-top{align-items:flex-start;padding-top:120px}.page-hero.hero-top .page-hero-inner{padding-bottom:56px}}
