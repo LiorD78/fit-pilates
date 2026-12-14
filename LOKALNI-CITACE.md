@@ -47,7 +47,7 @@ WhatsApp:       +420 604 925 249
 E-mail:         stefan@fitpilates.cz
 Web:            https://fitpilates.cz
 Instagram:      https://www.instagram.com/stefanbitto
-Facebook:       https://www.facebook.com/share/1Hs5UmhdH9/
+Facebook:       https://www.facebook.com/fitpilatespraha
 
 Otevírací doba: Po-Pá 7:00-20:00 (St do 18:00)
                 So 8:00-14:00, Ne zavřeno

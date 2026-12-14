@@ -824,3 +824,10 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
 .msp-badge__txt{line-height:1.45}
 .msp-badge__txt strong{font-weight:600;color:#fff}
 @media (max-width:640px){.msp-badge--home{gap:10px;padding:10px 12px}.msp-badge--home img{height:15px}.msp-badge--home .msp-badge__txt{font-size:12px}}
+/* Oficiální loga MultiSport (brand manuál 11/2026) mají ochrannou zónu ve viewBoxu – výška obrázku ~1,9× výška písma loga */
+.msp-inline img{height:27px;margin:-6px 0}
+.msp-badge img{height:46px;margin:-11px 0}
+.msp-box img{width:173px}
+.f-partner img{height:27px;margin:-6px 0}
+.msp-sticker{display:block;width:150px;height:auto;margin:8px 0 18px}
+@media (max-width:640px){.msp-badge img{height:36px;margin:-8px 0}.msp-badge--home img{height:29px;margin:-6px 0}}
