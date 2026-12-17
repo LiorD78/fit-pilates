@@ -56,7 +56,7 @@ img{max-width:100%;height:auto;display:block}
   .site-nav__cta{padding:11px 22px !important;font-size:13px !important;letter-spacing:.06em !important;text-transform:uppercase}
 }
 </style>
-  <link rel="stylesheet" href="/assets/css/site.css?v=17122026-voucher">
+  <link rel="stylesheet" href="/assets/css/site.css?v=18122026-platba">
 
 <!-- Google Consent Mode v2 + GA4 (fitpilates) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -110,12 +110,15 @@ gtag('js',new Date());gtag('config','G-NSHB184V2T');</script>
     <h1 class="vl-h2">Děkujeme, objednávku máme</h1>
     <p class="vo-done__lead" id="vo-souhrn">Platební údaje vám pošleme na e-mail, který jste vyplnili.</p>
     <div class="vo-pay" id="vo-platba" hidden>
-      <div class="vo-pay__qr" id="vo-qr" role="img" aria-label="QR kód pro platbu v mobilním bankovnictví"></div>
+      <div>
+        <div class="vo-pay__qr" id="vo-qr" role="img" aria-label="QR kód pro platbu v mobilním bankovnictví"></div>
+        <button class="vo-btn" type="button" id="vo-ulozit">Uložit QR kód</button>
+      </div>
       <dl class="vl-prices__list">
         <div><dt>Voucher</dt><dd id="vo-nazev"></dd></div>
         <div><dt>Částka</dt><dd id="vo-castka"></dd></div>
-        <div><dt>Číslo účtu</dt><dd id="vo-ucet"></dd></div>
-        <div><dt>Variabilní symbol</dt><dd id="vo-vs"></dd></div>
+        <div><dt>Číslo účtu</dt><dd><span id="vo-ucet"></span> <button class="vo-copy" type="button" data-kopirovat="vo-ucet" aria-label="Kopírovat číslo účtu">Kopírovat</button></dd></div>
+        <div><dt>Variabilní symbol</dt><dd><span id="vo-vs"></span> <button class="vo-copy" type="button" data-kopirovat="vo-vs" aria-label="Kopírovat variabilní symbol">Kopírovat</button></dd></div>
       </dl>
     </div>
     <p>Jakmile se platba připíše, pošleme vám voucher v PDF. Zpravidla je to týž den.</p>
@@ -198,6 +201,6 @@ gtag('js',new Date());gtag('config','G-NSHB184V2T');</script>
 <!-- FOOTER-END -->
 
 <script src="/assets/js/site.js?v=19102026-vstupni" defer></script>
-<script src="/assets/js/voucher.js?v=17122026-voucher" defer></script>
+<script src="/assets/js/voucher.js?v=18122026-platba" defer></script>
 </body>
 </html>

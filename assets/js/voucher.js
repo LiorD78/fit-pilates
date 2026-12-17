@@ -24,6 +24,45 @@
     try { sessionStorage.setItem(KEY, JSON.stringify({ nazev: sel.closest('label').querySelector('strong').textContent, castka: sel.getAttribute('data-castka'), vs: vs })); } catch(_){}
   });
 
+  /* QR kód jako PNG: na telefonu přes nabídku sdílení (Uložit obrázek), jinde stažení */
+  function prepareSave(img, vs){
+    var btn = document.getElementById('vo-ulozit');
+    var file = null;
+    function draw(){
+      var c = document.createElement('canvas');
+      c.width = c.height = 880;
+      var x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, 880, 880);
+      x.imageSmoothingEnabled = false;
+      x.drawImage(img, 0, 0, 880, 880);
+      c.toBlob(function(b){ if (b) file = new File([b], 'qr-platba-voucher-' + vs + '.png', { type: 'image/png' }); }, 'image/png');
+    }
+    if (img.complete && img.naturalWidth) draw(); else img.addEventListener('load', draw);
+    function download(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 10000);
+    }
+    btn.addEventListener('click', function(){
+      if (!file) return;
+      var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(function(e){ if (e && e.name !== 'AbortError') download(); });
+      } else download();
+    });
+  }
+
+  document.querySelectorAll('[data-kopirovat]').forEach(function(btn){
+    if (!navigator.clipboard) { btn.hidden = true; return; }
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(document.getElementById(btn.getAttribute('data-kopirovat')).textContent).then(function(){
+        btn.textContent = 'Zkopírováno';
+        setTimeout(function(){ btn.textContent = 'Kopírovat'; }, 2000);
+      }).catch(function(){});
+    });
+  });
+
   var box = document.getElementById('vo-platba');
   if (!box || !window.fetch) return;
   var o = null;
@@ -42,8 +81,9 @@
       img.alt = ''; img.width = 220; img.height = 220;
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(p.qr);
       document.getElementById('vo-qr').appendChild(img);
-      document.getElementById('vo-souhrn').textContent = 'Zbývá zaplatit. Načtěte QR kód v mobilním bankovnictví, nebo údaje opište.';
+      document.getElementById('vo-souhrn').textContent = 'Zbývá zaplatit. Na telefonu si QR kód uložte a v bankovní aplikaci ho načtěte z obrázku, nebo zkopírujte údaje níže.';
       box.hidden = false;
+      prepareSave(img, o.vs);
     })
     .catch(function(){});
 })();
