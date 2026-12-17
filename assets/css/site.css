@@ -856,6 +856,10 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
 .vo-pay[hidden]{display:none}
 .vo-pay__qr{width:236px;padding:8px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm)}
 .vo-pay dl{align-self:center}
+.vo-btn,.vo-copy{font:inherit;font-weight:600;color:var(--charcoal);background:var(--white);border:1.5px solid var(--charcoal);border-radius:999px;cursor:pointer}
+.vo-btn{width:236px;min-height:48px;margin-top:12px;font-size:15px}
+.vo-copy{min-height:44px;min-width:118px;padding:0 14px;margin-left:8px;font-size:13px;border-color:var(--border)}
+.vo-btn:focus-visible,.vo-copy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (min-width:901px){
   .vo-hero .vl-hero__inner{align-items:start}
   .vo-pay{grid-template-columns:236px minmax(0,1fr)}
