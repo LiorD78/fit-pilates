@@ -891,3 +891,8 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
   .hero .hero-content{padding-top:0}
   .hero:has(.vn-strip){padding-top:136px}
 }
+
+/* Proužek s voucherem na podstránkách: obsah úvodu se posune o výšku proužku (Vánoce 2026, po svátcích smazat) */
+.vn-strip ~ .page-hero .page-hero-inner,.vn-strip ~ .blog-hero > *:first-child,.vn-strip ~ .essay-hero > *:first-child{margin-top:56px}
+@media (min-width:901px){.vn-strip ~ .page-hero .page-hero-inner,.vn-strip ~ .blog-hero > *:first-child,.vn-strip ~ .essay-hero > *:first-child{margin-top:48px}}
+.vn-strip ~ .blog-hero > *:first-child{margin-top:76px}
