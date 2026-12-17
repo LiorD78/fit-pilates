@@ -54,6 +54,9 @@
 /pribeh-libor/*
   Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
 
+/voucher/*
+  Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
+
 /rezervace/*
   Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
 

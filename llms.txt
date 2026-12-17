@@ -91,6 +91,7 @@ Tento web podporuje plnou indexaci jazykovými modely (ChatGPT, Perplexity, Gemi
 - [Štefan Bitto](https://fitpilates.cz/o-stefanovi/): Profil lektora – kvalifikace a kariéra
 - [Studio](https://fitpilates.cz/studio/): Fotogalerie studia (reálné fotografie)
 - [Rezervace](https://fitpilates.cz/rezervace/): Online rezervace lekcí
+- [Dárkový voucher](https://fitpilates.cz/voucher/): Vstupní lekce 590 Kč, 10 skupinových lekcí 5 990 Kč, 10 individuálních lekcí 11 490 Kč; přijde e-mailem v PDF, platí do 31. 12. 2027
 - [Ceník a podmínky](https://fitpilates.cz/podminky/): Ceny, rezervace, platba, storno 24 h předem (u karty MultiSport bez poplatku), permanentky (platnost 4 měsíce), zrušení ze strany studia, pozdní příchod
 - [Příběh Libora Dospěla](https://fitpilates.cz/pribeh-libor/): Esej dlouholetého klienta – 20 let s jedním trenérem (stránka o klientovi, ne o lektorovi)
 

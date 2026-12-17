@@ -26,6 +26,7 @@
   - `fp-go.ts` — `/go/rezervace` → 302 na fitpilates.isportsystem.cz a `/go/whatsapp?t=…` → wa.me na Štefanovo číslo; obojí započte klik podle zdrojové stránky. **Všechny odkazy na rezervace vedou přes `/go/rezervace`**, ne přímo na iSport (výjimka: JSON-LD)
   - **Návštěvníci z placené reklamy** (gclid / utm_medium=paid|cpc…) dostávají v `site.js` jako hlavní tlačítko telefon (mobil) nebo WhatsApp (desktop) místo iSportu — registrace v iSportu je pro první kontakt moc dlouhá. Organičtí návštěvníci mají dál rezervaci online.
   - `fp-stats.ts` — `GET /api/fp-stats?k=<FP_STATS_KEY>&days=30` → JSON souhrn (klíč je v env proměnných Netlify)
+  - Dárkové vouchery: stránka `/voucher/`, formulář `voucher`, `fp-voucher-platba.ts` vrací číslo účtu a QR Platbu. Účet je jen v proměnné Netlify `VOUCHER_UCET` (repo je veřejné), ceny hlídá `netlify/lib/fp-platba.ts` a musí sedět s ceníkem. Vouchery vystavuje člověk ručně po zaplacení
   - `_redirects` drží záložní přesměrování `/go/rezervace` pro případ výpadku edge funkce
 - **Pre-build skript:** připravujeme v `scripts/build-partials.sh` pro injection `_partials/nav.html` a `_partials/footer.html` do markerů `<!-- NAV-START --><!-- NAV-END -->` a `<!-- FOOTER-START --><!-- FOOTER-END -->`
 
