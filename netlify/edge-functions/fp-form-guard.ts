@@ -7,7 +7,7 @@
  * a honeypot bot-field nechytí robota, který nevyplní nic.
  *
  * Co dělá: před zpracováním v Netlify Forms zkontroluje odeslání formulářů
- * „poptavka“ a „vstupni-lekce“. Když chybí jméno nebo kontakt (e-mail
+ * „poptavka“, „vstupni-lekce“ a „voucher“. Když chybí jméno nebo kontakt (e-mail
  * či telefon), nebo je vyplněný honeypot, odeslání zahodí — do Netlify Forms
  * ani do e-mailu se nedostane. Odesílatel dostane přesměrování na /dekujeme/
  * (robot nepozná, že neuspěl). Zahozené odeslání se anonymně započte
@@ -20,7 +20,7 @@
 import type { Config, Context } from "@netlify/edge-functions";
 import { inBackground, record } from "../lib/fp-attr.ts";
 
-const GUARDED_FORMS = new Set(["poptavka", "vstupni-lekce"]);
+const GUARDED_FORMS = new Set(["poptavka", "vstupni-lekce", "voucher"]);
 const MAX_BODY_BYTES = 100_000;
 
 function clean(v: FormDataEntryValue | null): string {
