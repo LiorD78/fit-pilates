@@ -865,3 +865,22 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
   .vo-pay{grid-template-columns:236px minmax(0,1fr)}
   .vo-done{padding-top:170px}
 }
+
+/* ── Voucher na homepage (Vánoce 2026, po svátcích smazat) ── */
+.vn-strip{position:absolute;top:60px;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;min-height:48px;padding:9px 20px;background:var(--gold);color:var(--black);font-size:14px;line-height:1.35;text-align:center;text-decoration:none}
+.vn-strip strong{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.vn-strip:hover{background:var(--gold-l)}
+.vn-strip:focus-visible{outline:3px solid var(--white);outline-offset:-5px}
+.vn-home{background:var(--charcoal);color:var(--white);padding:56px 20px}
+.vn-home__inner{max-width:1168px;margin:0 auto;display:grid;gap:28px;align-items:center}
+.vn-home__img img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.vn-home h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.05;color:var(--white);margin-bottom:16px}
+.vn-home h2 em{white-space:nowrap;font-weight:500;color:var(--gold-l)}
+.vn-home p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.86);margin-bottom:12px;max-width:52ch}
+.vn-home .btn-d{margin-top:14px}
+@media (min-width:901px){
+  .vn-strip{top:68px;font-size:15px}
+  .hero:has(.vn-strip) .hero-content{padding-top:40px}
+  .vn-home{padding:80px 56px}
+  .vn-home__inner{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:64px}
+}
