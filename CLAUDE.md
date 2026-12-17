@@ -27,7 +27,7 @@
   - **Návštěvníci z placené reklamy** (gclid / utm_medium=paid|cpc…) dostávají v `site.js` jako hlavní tlačítko telefon (mobil) nebo WhatsApp (desktop) místo iSportu — registrace v iSportu je pro první kontakt moc dlouhá. Organičtí návštěvníci mají dál rezervaci online.
   - `fp-stats.ts` — `GET /api/fp-stats?k=<FP_STATS_KEY>&days=30` → JSON souhrn (klíč je v env proměnných Netlify)
   - Dárkové vouchery: stránka `/voucher/`, formulář `voucher`, `fp-voucher-platba.ts` vrací číslo účtu a QR Platbu. Účet je jen v proměnné Netlify `VOUCHER_UCET` (repo je veřejné), ceny hlídá `netlify/lib/fp-platba.ts` a musí sedět s ceníkem. Vouchery vystavuje člověk ručně po zaplacení
-  - Sezónní upoutávka na vouchery na homepage (`.vn-strip`, `.vn-home`, `voucher-promo.js`) se sama schová 23. 12. 2026 v 18:00, po Vánocích ji smazat z HTML i CSS
+  - Sezónní upoutávka na vouchery (proužek `.vn-strip` na homepage a podstránkách, blok `.vn-home` na homepage, `voucher-promo.js`) se sama schová 23. 12. 2026 v 18:00, po Vánocích ji smazat z HTML i CSS
   - `_redirects` drží záložní přesměrování `/go/rezervace` pro případ výpadku edge funkce
 - **Pre-build skript:** připravujeme v `scripts/build-partials.sh` pro injection `_partials/nav.html` a `_partials/footer.html` do markerů `<!-- NAV-START --><!-- NAV-END -->` a `<!-- FOOTER-START --><!-- FOOTER-END -->`
 
