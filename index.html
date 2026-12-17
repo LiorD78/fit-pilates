@@ -420,7 +420,7 @@ img{max-width:100%;height:auto;display:block}
   .site-nav__cta{padding:11px 22px !important;font-size:13px !important;letter-spacing:.06em !important;text-transform:uppercase}
 }
 </style>
-<link rel="stylesheet" href="/assets/css/site.css?v=18122026-platba">
+<link rel="stylesheet" href="/assets/css/site.css?v=18122026-home">
 <!-- Google Consent Mode v2 + GA4 (fitpilates) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
@@ -475,6 +475,8 @@ gtag('js',new Date());gtag('config','G-NSHB184V2T');</script>
 <!-- HERO -->
 <section class="hero">
   <div class="hero-img"></div>
+  <!-- VOUCHER: sezónní, voucher-promo.js ho schová 23. 12. 2026 v 18:00; po Vánocích smazat -->
+  <a class="vn-strip" data-vanoce href="/voucher/" data-fp-place="home-strip"><span>Hledáte dárek na poslední chvíli?</span> <strong>Voucher na pilates od 590&nbsp;Kč&nbsp;→</strong></a>
   <div class="hero-content">
     <div class="hero-tag"><span></span>Praha 10 · Privátní studio</div>
     <h1>Privátní reformer pilates<br>Praha 10<br>se <em>Štefanem</em></h1>
@@ -497,6 +499,24 @@ gtag('js',new Date());gtag('config','G-NSHB184V2T');</script>
     <div><div class="hstat-n">3</div><div class="hstat-l">Disciplíny</div></div>
     <div><div class="hstat-n">1×</div><div class="hstat-l">Studio</div></div>
     <div><div class="hstat-n">24</div><div class="hstat-l">Let praxe</div></div>
+  </div>
+</section>
+
+<!-- VOUCHER: sezónní, voucher-promo.js ho schová 23. 12. 2026 v 18:00; po Vánocích smazat -->
+<section class="vn-home" data-vanoce aria-labelledby="vn-home-h">
+  <div class="vn-home__inner">
+    <a class="vn-home__img" href="/voucher/" data-fp-place="home-voucher" tabindex="-1" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="/images/voucher-vanoce-w800.webp 800w, /images/voucher-vanoce-w1200.webp 1200w" sizes="(max-width:900px) calc(100vw - 40px), 560px">
+        <img src="/images/voucher-vanoce-w800.jpg" alt="" width="800" height="377" loading="lazy" decoding="async">
+      </picture>
+    </a>
+    <div>
+      <h2 id="vn-home-h">Dárek, který <em>přijde e-mailem</em></h2>
+      <p>Voucher na pilates se Štefanem stačí vytisknout a dát pod stromeček. Vybrat můžete vstupní lekci za 590&nbsp;Kč, nebo 10 skupinových či individuálních lekcí.</p>
+      <p>Když zaplatíte do 23.&nbsp;12. do 18:00, stihnete to do Štědrého dne.</p>
+      <a class="btn-d" href="/voucher/" data-fp-place="home-voucher">Vybrat voucher →</a>
+    </div>
   </div>
 </section>
 
@@ -1237,5 +1257,6 @@ if(fpForm){
 </script>
 
 <script src="/assets/js/site.js?v=19102026-vstupni" defer></script>
+<script src="/assets/js/voucher-promo.js?v=18122026-home" defer></script>
 </body>
 </html>
