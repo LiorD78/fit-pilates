@@ -884,3 +884,10 @@ a.pill.gold:hover{background:rgba(196,154,60,.22);border-color:var(--gold-l);col
   .vn-home{padding:80px 56px}
   .vn-home__inner{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:64px}
 }
+
+/* ── Homepage na mobilu: nadpis hned pod lištou (mezera byla započítaná v .hero i .hero-content) — 18. 12. 2026 ── */
+@media (max-width:900px){
+  .hero{padding-top:80px}
+  .hero .hero-content{padding-top:0}
+  .hero:has(.vn-strip){padding-top:136px}
+}
