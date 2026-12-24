@@ -4,7 +4,7 @@
  * (gclid, fbclid, utm_*). Ostatní požadavky propouští beze změny.
  */
 import type { Config, Context } from "@netlify/edge-functions";
-import { classify, inBackground, isNoise, pageSlug, record } from "../lib/fp-attr.ts";
+import { classify, eventFor, inBackground, isNoise, pageSlug, record } from "../lib/fp-attr.ts";
 
 export default async (req: Request, context: Context) => {
   if (req.method !== "GET") return;
@@ -17,7 +17,7 @@ export default async (req: Request, context: Context) => {
   const a = classify(url.searchParams);
   if (!a) return;
 
-  await inBackground(context, record("landing", a, pageSlug(url.pathname)));
+  await inBackground(context, record(eventFor("landing", context), a, pageSlug(url.pathname)));
   // nic nevracíme → Netlify doručí stránku jako obvykle
 };
 
