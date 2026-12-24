@@ -8,7 +8,7 @@
  * (hlavička Referer; web posílá v rámci vlastní domény celou URL).
  */
 import type { Config, Context } from "@netlify/edge-functions";
-import { classify, inBackground, isNoise, pageSlug, record, SITE_HOST } from "../lib/fp-attr.ts";
+import { classify, eventFor, inBackground, isNoise, pageSlug, record, SITE_HOST } from "../lib/fp-attr.ts";
 
 const BOOKING_ORIGIN = "https://fitpilates.isportsystem.cz";
 const WHATSAPP_NUMBER = "420604925249";
@@ -52,7 +52,7 @@ export default async (req: Request, context: Context) => {
         }
       } catch (_) { /* neplatný Referer → počítá se jako web */ }
     }
-    await inBackground(context, record(event, src, page));
+    await inBackground(context, record(eventFor(event, context), src, page));
   }
 
   return new Response(null, {
