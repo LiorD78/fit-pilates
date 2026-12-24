@@ -81,6 +81,7 @@ export default async (req: Request) => {
       landing: "příchod na web z odkazu s kampaňovými parametry (gclid, fbclid, utm_*)",
       booking: "klik na rezervaci přes /go/rezervace; zdroj podle stránky, ze které klik přišel",
       whatsapp: "klik na „Napsat na WhatsApp“ přes /go/whatsapp; zdroj podle stránky, ze které klik přišel",
+      "_zahranici": "stejná událost, ale z IP adresy mimo ČR a SR – skoro vždy robot, nepočítat mezi zájemce (odděleno od 24. 12. 2026, starší data jsou smíchaná)",
       "web": "klik na rezervaci ze stránky bez kampaňových parametrů (organika, přímý vstup…)",
     },
     podle_zdroje: bySource,
