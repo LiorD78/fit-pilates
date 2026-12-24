@@ -72,7 +72,7 @@ export function classify(params: URLSearchParams): Attribution | null {
 }
 
 /* Boti, náhledy odkazů a přednačítání se nepočítají */
-const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-externalagent|preview|headless|lighthouse|pagespeed|inspectiontool|adsbot|mediapartners|curl|wget|python|httpclient|java\//i;
+const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-externalagent|preview|headless|lighthouse|pagespeed|inspectiontool|adsbot|mediapartners|curl|wget|python|httpclient|java\/|site-check|mktagent|kestrel/i;
 
 export function isNoise(req: Request): boolean {
   const ua = req.headers.get("user-agent") || "";
@@ -84,6 +84,22 @@ export function isNoise(req: Request): boolean {
     req.headers.get("x-moz"),
   ].join(" ").toLowerCase();
   return /prefetch|prerender|preview/.test(purpose);
+}
+
+/* Přístupy mimo Česko a Slovensko (přidáno 24. 12. 2026)
+ * Proč: od 18. do 24. 12. přišlo všech 32 požadavků s odkazem z Firmy.cz ze zahraničí
+ * (Hongkong, Čína, Brazílie…) a u rezervace jich bylo 88 ze 100. Část robotů se vydává
+ * za běžný Chrome, takže je podle user-agenta nepoznáme.
+ * Studio má klienty z Prahy, proto se zahraniční přístupy počítají zvlášť
+ * (událost s příponou „_zahranici“) a nemíchají se s návštěvníky.
+ * Když zemi neznáme, počítáme přístup normálně. Země se nikam neukládá. */
+const HOME_COUNTRIES = new Set(["CZ", "SK"]);
+
+export type GeoContext = { geo?: { country?: { code?: string } } };
+
+export function eventFor(event: string, context: GeoContext | undefined): string {
+  const code = (context?.geo?.country?.code || "").toUpperCase();
+  return !code || HOME_COUNTRIES.has(code) ? event : `${event}_zahranici`;
 }
 
 /* Datum v pražském čase (YYYY-MM-DD) */
